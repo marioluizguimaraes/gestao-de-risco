@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="defs_asis" targetNamespace="http://gti.ifrn/bpmn/asis">
+  <collaboration id="collab_asis">
+    <participant id="pool_asis" name="Contratação de software (AS-IS)" processRef="proc_asis"/>
+  </collaboration>
+  <process id="proc_asis" name="Contratação de software (AS-IS)" isExecutable="false">
+    <laneSet id="laneset_asis">
+      <lane id="lane_sol" name="Setor solicitante">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>t_pedido</flowNodeRef>
+        <flowNodeRef>t_negativa</flowNodeRef>
+        <flowNodeRef>end_negado</flowNodeRef>
+      </lane>
+      <lane id="lane_comp" name="Compras">
+        <flowNodeRef>t_propostas</flowNodeRef>
+        <flowNodeRef>t_comparar</flowNodeRef>
+        <flowNodeRef>t_encaminhar</flowNodeRef>
+        <flowNodeRef>t_contratar</flowNodeRef>
+      </lane>
+      <lane id="lane_gest" name="Gestor">
+        <flowNodeRef>t_orcamento</flowNodeRef>
+        <flowNodeRef>gw_orc</flowNodeRef>
+        <flowNodeRef>t_aprovar</flowNodeRef>
+      </lane>
+      <lane id="lane_ti" name="TI">
+        <flowNodeRef>t_receber</flowNodeRef>
+        <flowNodeRef>t_implantar</flowNodeRef>
+        <flowNodeRef>gw_prob</flowNodeRef>
+        <flowNodeRef>end_ok</flowNodeRef>
+        <flowNodeRef>t_resolver</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="Necessidade de software">
+      <outgoing>f1</outgoing>
+    </startEvent>
+    <task id="t_pedido" name="Enviar pedido com nome do produto e preço">
+      <incoming>f1</incoming>
+      <outgoing>f2</outgoing>
+    </task>
+    <task id="t_propostas" name="Solicitar propostas aos fornecedores">
+      <incoming>f2</incoming>
+      <outgoing>f3</outgoing>
+    </task>
+    <task id="t_comparar" name="Comparar propostas pelo preço">
+      <incoming>f3</incoming>
+      <outgoing>f4</outgoing>
+    </task>
+    <task id="t_encaminhar" name="Encaminhar proposta de menor valor ao gestor">
+      <incoming>f4</incoming>
+      <outgoing>f5</outgoing>
+    </task>
+    <task id="t_orcamento" name="Verificar orçamento">
+      <incoming>f5</incoming>
+      <outgoing>f6</outgoing>
+    </task>
+    <exclusiveGateway id="gw_orc" name="Há orçamento?">
+      <incoming>f6</incoming>
+      <outgoing>f7</outgoing>
+      <outgoing>f9</outgoing>
+    </exclusiveGateway>
+    <task id="t_negativa" name="Receber negativa do pedido">
+      <incoming>f7</incoming>
+      <outgoing>f8</outgoing>
+    </task>
+    <endEvent id="end_negado" name="Pedido negado">
+      <incoming>f8</incoming>
+    </endEvent>
+    <task id="t_aprovar" name="Aprovar contratação">
+      <incoming>f9</incoming>
+      <outgoing>f10</outgoing>
+    </task>
+    <task id="t_contratar" name="Efetuar contratação">
+      <incoming>f10</incoming>
+      <outgoing>f11</outgoing>
+    </task>
+    <task id="t_receber" name="Receber informação da compra">
+      <incoming>f11</incoming>
+      <outgoing>f12</outgoing>
+    </task>
+    <task id="t_implantar" name="Iniciar implantação">
+      <incoming>f12</incoming>
+      <incoming>f16</incoming>
+      <outgoing>f13</outgoing>
+    </task>
+    <exclusiveGateway id="gw_prob" name="Problemas de integração ou migração?">
+      <incoming>f13</incoming>
+      <outgoing>f14</outgoing>
+      <outgoing>f15</outgoing>
+    </exclusiveGateway>
+    <endEvent id="end_ok" name="Software implantado">
+      <incoming>f14</incoming>
+    </endEvent>
+    <task id="t_resolver" name="Resolver problemas (retrabalho e custo extra)">
+      <incoming>f15</incoming>
+      <outgoing>f16</outgoing>
+    </task>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="t_pedido"/>
+    <sequenceFlow id="f2" sourceRef="t_pedido" targetRef="t_propostas"/>
+    <sequenceFlow id="f3" sourceRef="t_propostas" targetRef="t_comparar"/>
+    <sequenceFlow id="f4" sourceRef="t_comparar" targetRef="t_encaminhar"/>
+    <sequenceFlow id="f5" sourceRef="t_encaminhar" targetRef="t_orcamento"/>
+    <sequenceFlow id="f6" sourceRef="t_orcamento" targetRef="gw_orc"/>
+    <sequenceFlow id="f7" name="Não" sourceRef="gw_orc" targetRef="t_negativa"/>
+    <sequenceFlow id="f8" sourceRef="t_negativa" targetRef="end_negado"/>
+    <sequenceFlow id="f9" name="Sim" sourceRef="gw_orc" targetRef="t_aprovar"/>
+    <sequenceFlow id="f10" sourceRef="t_aprovar" targetRef="t_contratar"/>
+    <sequenceFlow id="f11" sourceRef="t_contratar" targetRef="t_receber"/>
+    <sequenceFlow id="f12" sourceRef="t_receber" targetRef="t_implantar"/>
+    <sequenceFlow id="f13" sourceRef="t_implantar" targetRef="gw_prob"/>
+    <sequenceFlow id="f14" name="Não" sourceRef="gw_prob" targetRef="end_ok"/>
+    <sequenceFlow id="f15" name="Sim" sourceRef="gw_prob" targetRef="t_resolver"/>
+    <sequenceFlow id="f16" sourceRef="t_resolver" targetRef="t_implantar"/>
+    <textAnnotation id="a1"><text>Problema 1: só a proposta de menor preço chega ao gestor</text></textAnnotation>
+    <textAnnotation id="a2"><text>Problema 2: a aprovação verifica só o orçamento, sem avaliar riscos</text></textAnnotation>
+    <textAnnotation id="a3"><text>Problema 3: a TI só entra depois da compra, já na implantação</text></textAnnotation>
+    <association id="as_a1" sourceRef="a1" targetRef="t_encaminhar"/>
+    <association id="as_a2" sourceRef="a2" targetRef="gw_orc"/>
+    <association id="as_a3" sourceRef="a3" targetRef="t_receber"/>
+  </process>
+  <bpmndi:BPMNDiagram id="diag_asis" name="AS-IS">
+    <bpmndi:BPMNPlane id="plane_asis" bpmnElement="collab_asis">
+      <bpmndi:BPMNShape id="pool_asis_di" bpmnElement="pool_asis" isHorizontal="true"><dc:Bounds x="160" y="80" width="2060" height="670"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_sol_di" bpmnElement="lane_sol" isHorizontal="true"><dc:Bounds x="190" y="80" width="2030" height="150"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_comp_di" bpmnElement="lane_comp" isHorizontal="true"><dc:Bounds x="190" y="230" width="2030" height="150"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_gest_di" bpmnElement="lane_gest" isHorizontal="true"><dc:Bounds x="190" y="380" width="2030" height="150"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_ti_di" bpmnElement="lane_ti" isHorizontal="true"><dc:Bounds x="190" y="530" width="2030" height="220"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="start_di" bpmnElement="start"><dc:Bounds x="255" y="137" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_pedido_di" bpmnElement="t_pedido"><dc:Bounds x="330" y="115" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_propostas_di" bpmnElement="t_propostas"><dc:Bounds x="480" y="265" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_comparar_di" bpmnElement="t_comparar"><dc:Bounds x="650" y="265" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_encaminhar_di" bpmnElement="t_encaminhar"><dc:Bounds x="820" y="265" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_orcamento_di" bpmnElement="t_orcamento"><dc:Bounds x="990" y="415" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gw_orc_di" bpmnElement="gw_orc" isMarkerVisible="true"><dc:Bounds x="1170" y="430" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_negativa_di" bpmnElement="t_negativa"><dc:Bounds x="1130" y="115" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end_negado_di" bpmnElement="end_negado"><dc:Bounds x="1300" y="137" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_aprovar_di" bpmnElement="t_aprovar"><dc:Bounds x="1280" y="415" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_contratar_di" bpmnElement="t_contratar"><dc:Bounds x="1440" y="265" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_receber_di" bpmnElement="t_receber"><dc:Bounds x="1600" y="550" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_implantar_di" bpmnElement="t_implantar"><dc:Bounds x="1770" y="550" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gw_prob_di" bpmnElement="gw_prob" isMarkerVisible="true"><dc:Bounds x="1940" y="565" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end_ok_di" bpmnElement="end_ok"><dc:Bounds x="2100" y="572" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_resolver_di" bpmnElement="t_resolver"><dc:Bounds x="1900" y="660" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a1_di" bpmnElement="a1"><dc:Bounds x="640" y="95" width="280" height="45"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a2_di" bpmnElement="a2"><dc:Bounds x="1070" y="640" width="290" height="45"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="a3_di" bpmnElement="a3"><dc:Bounds x="1560" y="405" width="290" height="45"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f1_di" bpmnElement="f1">
+        <di:waypoint x="291" y="155"/>
+        <di:waypoint x="330" y="155"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f2_di" bpmnElement="f2">
+        <di:waypoint x="395" y="195"/>
+        <di:waypoint x="395" y="305"/>
+        <di:waypoint x="480" y="305"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f3_di" bpmnElement="f3">
+        <di:waypoint x="610" y="305"/>
+        <di:waypoint x="650" y="305"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f4_di" bpmnElement="f4">
+        <di:waypoint x="780" y="305"/>
+        <di:waypoint x="820" y="305"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f5_di" bpmnElement="f5">
+        <di:waypoint x="885" y="345"/>
+        <di:waypoint x="885" y="455"/>
+        <di:waypoint x="990" y="455"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f6_di" bpmnElement="f6">
+        <di:waypoint x="1120" y="455"/>
+        <di:waypoint x="1170" y="455"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f7_di" bpmnElement="f7">
+        <di:waypoint x="1195" y="430"/>
+        <di:waypoint x="1195" y="195"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f8_di" bpmnElement="f8">
+        <di:waypoint x="1260" y="155"/>
+        <di:waypoint x="1300" y="155"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f9_di" bpmnElement="f9">
+        <di:waypoint x="1220" y="455"/>
+        <di:waypoint x="1280" y="455"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f10_di" bpmnElement="f10">
+        <di:waypoint x="1345" y="415"/>
+        <di:waypoint x="1345" y="305"/>
+        <di:waypoint x="1440" y="305"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f11_di" bpmnElement="f11">
+        <di:waypoint x="1505" y="345"/>
+        <di:waypoint x="1505" y="590"/>
+        <di:waypoint x="1600" y="590"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f12_di" bpmnElement="f12">
+        <di:waypoint x="1730" y="590"/>
+        <di:waypoint x="1770" y="590"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f13_di" bpmnElement="f13">
+        <di:waypoint x="1900" y="590"/>
+        <di:waypoint x="1940" y="590"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f14_di" bpmnElement="f14">
+        <di:waypoint x="1990" y="590"/>
+        <di:waypoint x="2100" y="590"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f15_di" bpmnElement="f15">
+        <di:waypoint x="1965" y="615"/>
+        <di:waypoint x="1965" y="660"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f16_di" bpmnElement="f16">
+        <di:waypoint x="1900" y="700"/>
+        <di:waypoint x="1835" y="700"/>
+        <di:waypoint x="1835" y="630"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="as_a1_di" bpmnElement="as_a1">
+        <di:waypoint x="860" y="140"/>
+        <di:waypoint x="875" y="265"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="as_a2_di" bpmnElement="as_a2">
+        <di:waypoint x="1195" y="640"/>
+        <di:waypoint x="1195" y="480"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="as_a3_di" bpmnElement="as_a3">
+        <di:waypoint x="1665" y="450"/>
+        <di:waypoint x="1665" y="550"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

@@ -1,0 +1,343 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="defs_tobe" targetNamespace="http://gti.ifrn/bpmn/tobe">
+  <collaboration id="collab_tobe">
+    <participant id="pool_tobe" name="Contratação de software (TO-BE)" processRef="proc_tobe"/>
+  </collaboration>
+  <process id="proc_tobe" name="Contratação de software (TO-BE)" isExecutable="false">
+    <laneSet id="laneset_tobe">
+      <lane id="lane_sol" name="Setor solicitante">
+        <flowNodeRef>start</flowNodeRef>
+        <flowNodeRef>t_registrar</flowNodeRef>
+        <flowNodeRef>t_complementar</flowNodeRef>
+      </lane>
+      <lane id="lane_ti" name="TI">
+        <flowNodeRef>t_requisitos</flowNodeRef>
+        <flowNodeRef>gw_req</flowNodeRef>
+        <flowNodeRef>t_avaliar</flowNodeRef>
+        <flowNodeRef>t_riscos</flowNodeRef>
+        <flowNodeRef>t_tratamentos</flowNodeRef>
+        <flowNodeRef>t_implantar</flowNodeRef>
+        <flowNodeRef>gw_imp</flowNodeRef>
+        <flowNodeRef>t_contingencia</flowNodeRef>
+        <flowNodeRef>t_registrar_res</flowNodeRef>
+        <flowNodeRef>end_ok</flowNodeRef>
+      </lane>
+      <lane id="lane_comp" name="Compras">
+        <flowNodeRef>t_propostas</flowNodeRef>
+        <flowNodeRef>gw_prop</flowNodeRef>
+        <flowNodeRef>t_ampliar</flowNodeRef>
+        <flowNodeRef>t_custo</flowNodeRef>
+        <flowNodeRef>t_parecer</flowNodeRef>
+        <flowNodeRef>t_revisar</flowNodeRef>
+        <flowNodeRef>t_contrato</flowNodeRef>
+      </lane>
+      <lane id="lane_gest" name="Gestor">
+        <flowNodeRef>t_decidir</flowNodeRef>
+        <flowNodeRef>gw_dec</flowNodeRef>
+        <flowNodeRef>t_comunicar</flowNodeRef>
+        <flowNodeRef>end_rej</flowNodeRef>
+      </lane>
+    </laneSet>
+    <startEvent id="start" name="Necessidade de software">
+      <outgoing>f1</outgoing>
+    </startEvent>
+    <task id="t_registrar" name="Registrar solicitação com necessidade e requisitos">
+      <incoming>f1</incoming>
+      <outgoing>f2</outgoing>
+    </task>
+    <task id="t_complementar" name="Complementar solicitação">
+      <incoming>f4</incoming>
+      <outgoing>f5</outgoing>
+    </task>
+    <task id="t_requisitos" name="Analisar requisitos técnicos">
+      <incoming>f2</incoming>
+      <incoming>f5</incoming>
+      <outgoing>f3</outgoing>
+    </task>
+    <exclusiveGateway id="gw_req" name="Solicitação completa?">
+      <incoming>f3</incoming>
+      <outgoing>f4</outgoing>
+      <outgoing>f6</outgoing>
+    </exclusiveGateway>
+    <task id="t_propostas" name="Solicitar propostas com base nos requisitos">
+      <incoming>f6</incoming>
+      <incoming>f9</incoming>
+      <outgoing>f7</outgoing>
+    </task>
+    <exclusiveGateway id="gw_prop" name="Alguma proposta atende aos requisitos?">
+      <incoming>f7</incoming>
+      <outgoing>f8</outgoing>
+      <outgoing>f10</outgoing>
+    </exclusiveGateway>
+    <task id="t_ampliar" name="Ampliar busca de fornecedores">
+      <incoming>f8</incoming>
+      <outgoing>f9</outgoing>
+    </task>
+    <task id="t_avaliar" name="Avaliar propostas tecnicamente">
+      <incoming>f10</incoming>
+      <outgoing>f11</outgoing>
+    </task>
+    <task id="t_riscos" name="Identificar e analisar riscos (probabilidade × impacto)">
+      <incoming>f11</incoming>
+      <incoming>f21</incoming>
+      <outgoing>f12</outgoing>
+    </task>
+    <task id="t_tratamentos" name="Propor tratamento dos riscos">
+      <incoming>f12</incoming>
+      <outgoing>f13</outgoing>
+    </task>
+    <task id="t_custo" name="Calcular custo total de cada proposta">
+      <incoming>f13</incoming>
+      <outgoing>f14</outgoing>
+    </task>
+    <task id="t_parecer" name="Elaborar parecer comparativo das propostas aptas">
+      <incoming>f14</incoming>
+      <outgoing>f15</outgoing>
+    </task>
+    <task id="t_revisar" name="Revisar propostas e negociar com fornecedores">
+      <incoming>f20</incoming>
+      <outgoing>f21</outgoing>
+    </task>
+    <task id="t_decidir" name="Avaliar parecer técnico e de riscos">
+      <incoming>f15</incoming>
+      <outgoing>f16</outgoing>
+    </task>
+    <exclusiveGateway id="gw_dec" name="Decisão do gestor">
+      <incoming>f16</incoming>
+      <outgoing>f17</outgoing>
+      <outgoing>f18</outgoing>
+      <outgoing>f20</outgoing>
+    </exclusiveGateway>
+    <task id="t_comunicar" name="Comunicar rejeição ao solicitante com justificativa">
+      <incoming>f18</incoming>
+      <outgoing>f19</outgoing>
+    </task>
+    <endEvent id="end_rej" name="Contratação rejeitada">
+      <incoming>f19</incoming>
+    </endEvent>
+    <task id="t_contrato" name="Formalizar contrato com cláusulas de tratamento de risco">
+      <incoming>f17</incoming>
+      <outgoing>f22</outgoing>
+    </task>
+    <task id="t_implantar" name="Implantar conforme plano de integração e migração">
+      <incoming>f22</incoming>
+      <outgoing>f23</outgoing>
+    </task>
+    <exclusiveGateway id="gw_imp" name="Problema não previsto?">
+      <incoming>f23</incoming>
+      <outgoing>f24</outgoing>
+      <outgoing>f25</outgoing>
+    </exclusiveGateway>
+    <task id="t_contingencia" name="Acionar plano de contingência">
+      <incoming>f25</incoming>
+      <outgoing>f26</outgoing>
+    </task>
+    <task id="t_registrar_res" name="Registrar resultado da implantação (dados do KPI)">
+      <incoming>f24</incoming>
+      <incoming>f26</incoming>
+      <outgoing>f27</outgoing>
+    </task>
+    <endEvent id="end_ok" name="Software implantado">
+      <incoming>f27</incoming>
+    </endEvent>
+    <sequenceFlow id="f1" sourceRef="start" targetRef="t_registrar"/>
+    <sequenceFlow id="f2" sourceRef="t_registrar" targetRef="t_requisitos"/>
+    <sequenceFlow id="f3" sourceRef="t_requisitos" targetRef="gw_req"/>
+    <sequenceFlow id="f4" name="Não" sourceRef="gw_req" targetRef="t_complementar"/>
+    <sequenceFlow id="f5" sourceRef="t_complementar" targetRef="t_requisitos"/>
+    <sequenceFlow id="f6" name="Sim" sourceRef="gw_req" targetRef="t_propostas"/>
+    <sequenceFlow id="f7" sourceRef="t_propostas" targetRef="gw_prop"/>
+    <sequenceFlow id="f8" name="Não" sourceRef="gw_prop" targetRef="t_ampliar"/>
+    <sequenceFlow id="f9" sourceRef="t_ampliar" targetRef="t_propostas"/>
+    <sequenceFlow id="f10" name="Sim" sourceRef="gw_prop" targetRef="t_avaliar"/>
+    <sequenceFlow id="f11" sourceRef="t_avaliar" targetRef="t_riscos"/>
+    <sequenceFlow id="f12" sourceRef="t_riscos" targetRef="t_tratamentos"/>
+    <sequenceFlow id="f13" sourceRef="t_tratamentos" targetRef="t_custo"/>
+    <sequenceFlow id="f14" sourceRef="t_custo" targetRef="t_parecer"/>
+    <sequenceFlow id="f15" sourceRef="t_parecer" targetRef="t_decidir"/>
+    <sequenceFlow id="f16" sourceRef="t_decidir" targetRef="gw_dec"/>
+    <sequenceFlow id="f17" name="Aprovar" sourceRef="gw_dec" targetRef="t_contrato"/>
+    <sequenceFlow id="f18" name="Rejeitar" sourceRef="gw_dec" targetRef="t_comunicar"/>
+    <sequenceFlow id="f19" sourceRef="t_comunicar" targetRef="end_rej"/>
+    <sequenceFlow id="f20" name="Devolver para revisão" sourceRef="gw_dec" targetRef="t_revisar"/>
+    <sequenceFlow id="f21" sourceRef="t_revisar" targetRef="t_riscos"/>
+    <sequenceFlow id="f22" sourceRef="t_contrato" targetRef="t_implantar"/>
+    <sequenceFlow id="f23" sourceRef="t_implantar" targetRef="gw_imp"/>
+    <sequenceFlow id="f24" name="Não" sourceRef="gw_imp" targetRef="t_registrar_res"/>
+    <sequenceFlow id="f25" name="Sim" sourceRef="gw_imp" targetRef="t_contingencia"/>
+    <sequenceFlow id="f26" sourceRef="t_contingencia" targetRef="t_registrar_res"/>
+    <sequenceFlow id="f27" sourceRef="t_registrar_res" targetRef="end_ok"/>
+    <textAnnotation id="m1"><text>Melhoria (Problema 3): a TI analisa os requisitos logo no início</text></textAnnotation>
+    <textAnnotation id="m2"><text>Melhoria (Problemas 1 e 2): avaliação técnica, de riscos e do custo total</text></textAnnotation>
+    <textAnnotation id="m3"><text>Melhoria (Problema 2): decisão por critérios — aprovar, devolver ou rejeitar</text></textAnnotation>
+    <association id="as_m1" sourceRef="m1" targetRef="t_requisitos"/>
+    <association id="as_m2" sourceRef="m2" targetRef="t_riscos"/>
+    <association id="as_m3" sourceRef="m3" targetRef="gw_dec"/>
+  </process>
+  <bpmndi:BPMNDiagram id="diag_tobe" name="TO-BE">
+    <bpmndi:BPMNPlane id="plane_tobe" bpmnElement="collab_tobe">
+      <bpmndi:BPMNShape id="pool_tobe_di" bpmnElement="pool_tobe" isHorizontal="true"><dc:Bounds x="160" y="80" width="2360" height="770"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_sol_di" bpmnElement="lane_sol" isHorizontal="true"><dc:Bounds x="190" y="80" width="2330" height="150"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_ti_di" bpmnElement="lane_ti" isHorizontal="true"><dc:Bounds x="190" y="230" width="2330" height="230"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_comp_di" bpmnElement="lane_comp" isHorizontal="true"><dc:Bounds x="190" y="460" width="2330" height="220"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="lane_gest_di" bpmnElement="lane_gest" isHorizontal="true"><dc:Bounds x="190" y="680" width="2330" height="170"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="start_di" bpmnElement="start"><dc:Bounds x="255" y="137" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_registrar_di" bpmnElement="t_registrar"><dc:Bounds x="330" y="115" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_complementar_di" bpmnElement="t_complementar"><dc:Bounds x="610" y="115" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_requisitos_di" bpmnElement="t_requisitos"><dc:Bounds x="480" y="260" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gw_req_di" bpmnElement="gw_req" isMarkerVisible="true"><dc:Bounds x="650" y="275" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_propostas_di" bpmnElement="t_propostas"><dc:Bounds x="740" y="480" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gw_prop_di" bpmnElement="gw_prop" isMarkerVisible="true"><dc:Bounds x="910" y="495" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_ampliar_di" bpmnElement="t_ampliar"><dc:Bounds x="870" y="580" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_avaliar_di" bpmnElement="t_avaliar"><dc:Bounds x="1010" y="260" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_riscos_di" bpmnElement="t_riscos"><dc:Bounds x="1180" y="260" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_tratamentos_di" bpmnElement="t_tratamentos"><dc:Bounds x="1350" y="260" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_custo_di" bpmnElement="t_custo"><dc:Bounds x="1350" y="480" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_parecer_di" bpmnElement="t_parecer"><dc:Bounds x="1520" y="480" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_revisar_di" bpmnElement="t_revisar"><dc:Bounds x="1180" y="580" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_decidir_di" bpmnElement="t_decidir"><dc:Bounds x="1520" y="725" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gw_dec_di" bpmnElement="gw_dec" isMarkerVisible="true"><dc:Bounds x="1740" y="740" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_comunicar_di" bpmnElement="t_comunicar"><dc:Bounds x="1880" y="725" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end_rej_di" bpmnElement="end_rej"><dc:Bounds x="2060" y="747" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_contrato_di" bpmnElement="t_contrato"><dc:Bounds x="1830" y="480" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_implantar_di" bpmnElement="t_implantar"><dc:Bounds x="1960" y="260" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="gw_imp_di" bpmnElement="gw_imp" isMarkerVisible="true"><dc:Bounds x="2130" y="275" width="50" height="50"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_contingencia_di" bpmnElement="t_contingencia"><dc:Bounds x="2090" y="360" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="t_registrar_res_di" bpmnElement="t_registrar_res"><dc:Bounds x="2240" y="260" width="130" height="80"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="end_ok_di" bpmnElement="end_ok"><dc:Bounds x="2420" y="282" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="m1_di" bpmnElement="m1"><dc:Bounds x="300" y="385" width="290" height="45"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="m2_di" bpmnElement="m2"><dc:Bounds x="1100" y="95" width="310" height="45"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="m3_di" bpmnElement="m3"><dc:Bounds x="1800" y="590" width="310" height="45"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="f1_di" bpmnElement="f1">
+        <di:waypoint x="291" y="155"/>
+        <di:waypoint x="330" y="155"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f2_di" bpmnElement="f2">
+        <di:waypoint x="395" y="195"/>
+        <di:waypoint x="395" y="300"/>
+        <di:waypoint x="480" y="300"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f3_di" bpmnElement="f3">
+        <di:waypoint x="610" y="300"/>
+        <di:waypoint x="650" y="300"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f4_di" bpmnElement="f4">
+        <di:waypoint x="675" y="275"/>
+        <di:waypoint x="675" y="195"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f5_di" bpmnElement="f5">
+        <di:waypoint x="610" y="155"/>
+        <di:waypoint x="545" y="155"/>
+        <di:waypoint x="545" y="260"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f6_di" bpmnElement="f6">
+        <di:waypoint x="675" y="325"/>
+        <di:waypoint x="675" y="520"/>
+        <di:waypoint x="740" y="520"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f7_di" bpmnElement="f7">
+        <di:waypoint x="870" y="520"/>
+        <di:waypoint x="910" y="520"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f8_di" bpmnElement="f8">
+        <di:waypoint x="935" y="545"/>
+        <di:waypoint x="935" y="580"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f9_di" bpmnElement="f9">
+        <di:waypoint x="870" y="620"/>
+        <di:waypoint x="805" y="620"/>
+        <di:waypoint x="805" y="560"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f10_di" bpmnElement="f10">
+        <di:waypoint x="935" y="495"/>
+        <di:waypoint x="935" y="300"/>
+        <di:waypoint x="1010" y="300"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f11_di" bpmnElement="f11">
+        <di:waypoint x="1140" y="300"/>
+        <di:waypoint x="1180" y="300"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f12_di" bpmnElement="f12">
+        <di:waypoint x="1310" y="300"/>
+        <di:waypoint x="1350" y="300"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f13_di" bpmnElement="f13">
+        <di:waypoint x="1415" y="340"/>
+        <di:waypoint x="1415" y="480"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f14_di" bpmnElement="f14">
+        <di:waypoint x="1480" y="520"/>
+        <di:waypoint x="1520" y="520"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f15_di" bpmnElement="f15">
+        <di:waypoint x="1585" y="560"/>
+        <di:waypoint x="1585" y="725"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f16_di" bpmnElement="f16">
+        <di:waypoint x="1650" y="765"/>
+        <di:waypoint x="1740" y="765"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f17_di" bpmnElement="f17">
+        <di:waypoint x="1765" y="740"/>
+        <di:waypoint x="1765" y="520"/>
+        <di:waypoint x="1830" y="520"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f18_di" bpmnElement="f18">
+        <di:waypoint x="1790" y="765"/>
+        <di:waypoint x="1880" y="765"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f19_di" bpmnElement="f19">
+        <di:waypoint x="2010" y="765"/>
+        <di:waypoint x="2060" y="765"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f20_di" bpmnElement="f20">
+        <di:waypoint x="1765" y="790"/>
+        <di:waypoint x="1765" y="832"/>
+        <di:waypoint x="1245" y="832"/>
+        <di:waypoint x="1245" y="660"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f21_di" bpmnElement="f21">
+        <di:waypoint x="1245" y="580"/>
+        <di:waypoint x="1245" y="340"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f22_di" bpmnElement="f22">
+        <di:waypoint x="1895" y="480"/>
+        <di:waypoint x="1895" y="300"/>
+        <di:waypoint x="1960" y="300"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f23_di" bpmnElement="f23">
+        <di:waypoint x="2090" y="300"/>
+        <di:waypoint x="2130" y="300"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f24_di" bpmnElement="f24">
+        <di:waypoint x="2180" y="300"/>
+        <di:waypoint x="2240" y="300"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f25_di" bpmnElement="f25">
+        <di:waypoint x="2155" y="325"/>
+        <di:waypoint x="2155" y="360"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f26_di" bpmnElement="f26">
+        <di:waypoint x="2220" y="400"/>
+        <di:waypoint x="2305" y="400"/>
+        <di:waypoint x="2305" y="340"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="f27_di" bpmnElement="f27">
+        <di:waypoint x="2370" y="300"/>
+        <di:waypoint x="2420" y="300"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="as_m1_di" bpmnElement="as_m1">
+        <di:waypoint x="500" y="385"/>
+        <di:waypoint x="520" y="340"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="as_m2_di" bpmnElement="as_m2">
+        <di:waypoint x="1245" y="140"/>
+        <di:waypoint x="1245" y="260"/>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="as_m3_di" bpmnElement="as_m3">
+        <di:waypoint x="1810" y="635"/>
+        <di:waypoint x="1779" y="754"/>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>
