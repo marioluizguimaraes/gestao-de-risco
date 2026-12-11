@@ -244,6 +244,11 @@ svg .f.on{transform:none}
 .elf svg{width:84px;height:70px;margin-top:-58px}
 .elf b{display:block;font-family:'Fredoka';font-weight:600;font-size:30px}
 .elf span{font-size:20px;font-weight:700;color:var(--muted)}
+.prem{margin-top:34px;display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;background:rgba(0,0,0,.2);border-radius:18px;padding:16px 24px}
+.prem small{font-size:16px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);line-height:1.2;max-width:120px}
+.prem ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 30px}
+.prem li{font-size:18.5px;font-weight:700;line-height:1.3;padding-left:16px;position:relative}
+.prem li::before{content:"";position:absolute;left:0;top:10px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
 
 /* ---------- Diagramas BPMN ---------- */
 .diag-head{display:flex;justify-content:space-between;align-items:flex-end}
@@ -277,6 +282,11 @@ svg .f.on{transform:none}
 .diag-legend .m{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-family:'Fredoka';font-size:17px;margin-right:8px}
 .diag-legend .m.g{background:var(--green-l)}
 .diag-legend .note{font-size:17px;color:var(--muted);font-weight:700}
+.exc-card{position:absolute;right:112px;top:196px;width:380px;background:#FFF4D6;border:2px solid var(--gold-d);border-radius:14px;padding:14px 20px;z-index:3}
+.exc-card small{display:block;font-size:14px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-d);margin-bottom:6px}
+.exc-card ul{list-style:none;margin:0;padding:0}
+.exc-card li{font-size:17px;font-weight:700;line-height:1.3;padding:4px 0 4px 18px;position:relative;color:var(--ink)}
+.exc-card li::before{content:"";position:absolute;left:0;top:12px;width:8px;height:8px;border-radius:50%;background:var(--gold-d)}
 
 /* ---------- S11 Diagnóstico ---------- */
 .diag{display:grid;grid-template-columns:1fr 96px 400px;margin-top:40px;align-items:center}
@@ -423,6 +433,7 @@ table.mx{width:100%;border-collapse:separate;border-spacing:0;margin-top:22px;ba
 .info div{background:var(--green);color:#fff;border-radius:18px;padding:14px 20px;font-size:19.5px;font-weight:700;line-height:1.3}
 .info small{display:block;font-size:14px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
 .info.two{grid-template-columns:1fr 1.6fr}
+.info.four{grid-template-columns:1fr 2fr 0.8fr 1.3fr}
 .info .warnbox{background:var(--ink)}
 
 /* ---------- S22 KPI ---------- */
@@ -741,6 +752,10 @@ html.static .r,html.static .slide,html.static .f,html.static .rk,html.static .gf
     <div class="elf r"><svg><use href="#i-hat"/></svg><b>Gestor</b><span>aprova a contratação</span></div>
     <div class="elf r"><svg><use href="#i-hatg"/></svg><b>TI</b><span>avalia e implanta</span></div>
   </div>
+  <div class="prem r">
+    <small>Premissas do grupo</small>
+    <ul><li>Sem orçamento, o pedido é negado e o solicitante é avisado</li><li>Compras compara só o preço</li><li>A TI resolve os problemas na implantação, com retrabalho</li><li>Não há registro formal de requisitos nem de riscos</li><li>Notas de P e I de 1 a 3</li></ul>
+  </div>
 </section>
 
 <!-- ================= 10. AS-IS ================= -->
@@ -879,7 +894,11 @@ html.static .r,html.static .slide,html.static .f,html.static .rk,html.static .gf
   <div class="bpmn r" data-diagram="tobe2"></div>
   <div class="diag-legend r">
     <span><span class="m g">2</span>Gestor decide por critérios: aprovar, devolver ou rejeitar</span>
-    <span class="note">Substitui o antigo gateway “Há orçamento?”</span>
+    <span class="note">Substitui o antigo gateway “Há orçamento?”. Devolver volta à análise de riscos da TI.</span>
+  </div>
+  <div class="exc-card r">
+    <small>Exceções</small>
+    <ul><li>Pedido incompleto: volta ao solicitante</li><li>Nenhuma proposta atende: ampliar a busca</li><li>No máximo 2 devoluções</li><li>Problema na implantação: plano de contingência</li></ul>
   </div>
 </section>
 
@@ -926,11 +945,13 @@ html.static .r,html.static .slide,html.static .f,html.static .rk,html.static .gf
     <svg class="sled"><use href="#i-sleigh"/></svg>
     <div class="stop alt f"><div class="node">1</div><div class="box"><b>Parecer da 1ª rodada</b>A: risco alto sem tratamento<br>B: acima do orçamento</div></div>
     <div class="stop back f"><div class="node">2</div><div class="box"><b>Gestor devolve</b>B é negociável: volta para revisão</div></div>
-    <div class="stop f"><div class="node">3</div><div class="box"><b>Compras negocia com B</b>Parcelamento + implantação em 2 fases. TI confirma viabilidade</div></div>
+    <div class="stop f"><div class="node">3</div><div class="box"><b>Compras negocia com B</b>Parcelamento + implantação em 2 fases. TI reavalia riscos e viabilidade</div></div>
     <div class="stop ok f"><div class="node">4</div><div class="box"><b>Gestor aprova B</b>Dentro do orçamento e com riscos tratados</div></div>
   </div>
-  <div class="info two f">
+  <div class="info four f">
     <div><small>Quem decide</small>Gestor nas duas rodadas; a TI valida a viabilidade técnica</div>
+    <div><small>Critério</small><b>1ª rodada: devolver</b> (A tem risco alto sem tratamento; B passa do orçamento, mas é negociável) · <b>2ª rodada: aprovar</b> (B dentro do orçamento e com riscos tratados)</div>
+    <div><small>Resultado</small>B aprovada após a revisão</div>
     <div class="warnbox"><small>E se B não negociar?</small>Rejeitar e aguardar o próximo ciclo de orçamento, <b>sem recorrer à Solução A</b>.</div>
   </div>
 </section>
@@ -996,11 +1017,11 @@ html.static .r,html.static .slide,html.static .f,html.static .rk,html.static .gf
   <div class="kicker r"><svg><use href="#i-book"/></svg>Referências</div>
   <h2 class="r">De onde <em>tiramos</em> tudo isso</h2>
   <ul class="refs">
-    <li class="r"><svg style="color:#C8102E"><use href="#i-book"/></svg><span><b>OBJECT MANAGEMENT GROUP (OMG).</b> Business Process Model and Notation (BPMN): version 2.0.2. Needham, MA: OMG, 2014.<span class="url">https://www.omg.org/spec/BPMN/2.0.2/</span></span></li>
-    <li class="r"><svg style="color:#1F7A4D"><use href="#i-book"/></svg><span><b>BRASIL. Tribunal de Contas da União.</b> Referencial básico de gestão de riscos. Brasília: TCU/Segecex, 2018.<span class="url">https://portal.tcu.gov.br/data/files/21/96/61/6E/05A1F6107AD96FE6F18818A8/Referencial_basico_gestao_riscos.pdf</span></span></li>
-    <li class="r"><svg style="color:#C98A12"><use href="#i-book"/></svg><span><b>BRASIL. Ministério da Economia. SGD.</b> Instrução Normativa SGD/ME nº 94, de 23 de dezembro de 2022. DOU, 29 dez. 2022.<span class="url">https://www.gov.br/governodigital/pt-br/contratacoes-de-tic/legislacao/processo-de-contratacao-de-solucoes-de-tic-regido-pela-lei-ndeg-14-133-de-2021</span></span></li>
-    <li class="r"><svg style="color:#C8102E"><use href="#i-book"/></svg><span><b>ABNT.</b> ABNT NBR ISO 31000: gestão de riscos: diretrizes. 2. ed. Rio de Janeiro: ABNT, 2018.<span class="url">https://normas.com.br/visualizar/abnt-nbr-nm/28977/abnt-nbriso31000-gestao-de-riscos-diretrizes</span></span></li>
-    <li class="r"><svg style="color:#1F7A4D"><use href="#i-book"/></svg><span><b>BRASIL. Tribunal de Contas da União.</b> Guia de boas práticas em contratação de soluções de TI: riscos e controles para o planejamento da contratação. Versão 1.0. Brasília: TCU, 2012.<span class="url">portal.tcu.gov.br · publicações institucionais</span></span></li>
+    <li class="r"><svg style="color:#C8102E"><use href="#i-book"/></svg><span><b>OBJECT MANAGEMENT GROUP (OMG).</b> Business Process Model and Notation (BPMN): version 2.0.2. Needham, MA: OMG, 2014.<span class="url">Disponível em: https://www.omg.org/spec/BPMN/2.0.2/. <span style="white-space:nowrap">Acesso em: 10 dez. 2026.</span></span></span></li>
+    <li class="r"><svg style="color:#1F7A4D"><use href="#i-book"/></svg><span><b>BRASIL. Tribunal de Contas da União.</b> Referencial básico de gestão de riscos. Brasília: TCU/Segecex, 2018.<span class="url">Disponível em: https://portal.tcu.gov.br/data/files/21/96/61/6E/05A1F6107AD96FE6F18818A8/Referencial_basico_gestao_riscos.pdf. <span style="white-space:nowrap">Acesso em: 10 dez. 2026.</span></span></span></li>
+    <li class="r"><svg style="color:#C98A12"><use href="#i-book"/></svg><span><b>BRASIL. Ministério da Economia. SGD.</b> Instrução Normativa SGD/ME nº 94, de 23 de dezembro de 2022. DOU, 29 dez. 2022.<span class="url">Disponível em: https://www.gov.br/governodigital/pt-br/contratacoes-de-tic/legislacao/processo-de-contratacao-de-solucoes-de-tic-regido-pela-lei-ndeg-14-133-de-2021. <span style="white-space:nowrap">Acesso em: 10 dez. 2026.</span></span></span></li>
+    <li class="r"><svg style="color:#C8102E"><use href="#i-book"/></svg><span><b>ABNT.</b> ABNT NBR ISO 31000: gestão de riscos: diretrizes. 2. ed. Rio de Janeiro: ABNT, 2018.<span class="url">Disponível em: https://normas.com.br/visualizar/abnt-nbr-nm/28977/abnt-nbriso31000-gestao-de-riscos-diretrizes. <span style="white-space:nowrap">Acesso em: 10 dez. 2026.</span></span></span></li>
+    <li class="r"><svg style="color:#1F7A4D"><use href="#i-book"/></svg><span><b>BRASIL. Tribunal de Contas da União.</b> Guia de boas práticas em contratação de soluções de TI: riscos e controles para o planejamento da contratação. Versão 1.0. Brasília: TCU, 2012.<span class="url">Disponível em: https://portal.tcu.gov.br/publicacoes-institucionais/cartilha-manual-ou-tutorial/guia-de-boas-praticas-em-contratacao-de-solucoes-de-tecnologia-da-informacao-riscos-e-controles-para-o-planejamento-da-contratacao. <span style="white-space:nowrap">Acesso em: 10 dez. 2026.</span></span></span></li>
   </ul>
 </section>
 
@@ -1133,8 +1154,8 @@ html.static .r,html.static .slide,html.static .f,html.static .rk,html.static .gf
       T(1265,536,['Resolver na hora','(retrabalho)'],'warn') + A('M1265 536 H1195 V482') +
       M(650,163,1) + M(754,300,2) + M(1090,418,3)
     },
-    tobe1: { h:600, body:
-      lanes([{n:'Solicitante',h:130},{n:'TI',h:170},{n:'Compras',h:190},{n:'Gestor',h:110}]) +
+    tobe1: { h:490, body:
+      lanes([{n:'Solicitante',h:130},{n:'TI',h:170},{n:'Compras',h:190}]) +
       E(140,65,'start','Necessidade') + A('M158 65 H180') +
       T(180,65,['Registrar pedido','com requisitos'],'good') + A('M245 97 V168') +
       T(180,200,['Analisar','requisitos'],'good') + A('M310 200 H352') +
@@ -1151,9 +1172,9 @@ html.static .r,html.static .slide,html.static .f,html.static .rk,html.static .gf
       T(730,200,['Identificar e','analisar riscos','(P × I)'],'good') + A('M860 200 H900') +
       T(900,200,['Propor','tratamentos'],'good') + A('M965 232 V328') +
       T(900,360,['Calcular','custo total'],'good') + A('M1030 360 H1070') +
-      T(1070,360,['Elaborar parecer','comparativo'],'good') + A('M1135 392 V513') +
-      T(1070,545,['Analisar','parecer']) + A('M1200 545 H1262') +
-      E(1280,545,'link','segue para a decisão','r') +
+      T(1070,360,['Elaborar parecer','comparativo'],'good') + A('M1200 360 H1262') +
+      E(1280,360,'link',['segue para','a decisão']) +
+      E(795,272,'link','Da revisão','r') + A('M795 254 V232') +
       M(310,33,1,'good') + M(310,168,3,'good') + M(860,168,1,'good') + M(1030,328,1,'good') + M(1200,328,2,'good')
     },
     tobe2: { h:580, body:
@@ -1165,8 +1186,9 @@ html.static .r,html.static .slide,html.static .f,html.static .rk,html.static .gf
       T(640,90,['Comunicar','rejeição']) + A('M770 90 H812') + E(830,90,'end','Rejeitada') +
       A('M428 90 H585 V238','Aprovar',470,82) +
       T(520,270,['Formalizar','contrato + SLA']) + A('M585 302 V398') +
-      A('M400 118 V238','Devolver',408,190) +
-      T(335,270,['Revisar e','negociar']) + A('M335 270 H255 V122',['parecer revisado','(máx. 2 vezes)'],245,196,'end') +
+      A('M400 118 V238',['Devolver','(máx. 2 vezes)'],408,184) +
+      T(335,270,['Revisar e','negociar']) + A('M335 270 H268') +
+      E(250,270,'link',['volta à análise','de riscos (TI)']) +
       T(520,430,['Implantar','conforme plano']) + A('M650 430 H692') +
       G(720,430,'Problema não previsto?',720,392) +
       A('M748 430 H900','Não',800,421) +
